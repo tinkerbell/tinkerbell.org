@@ -1,0 +1,30 @@
+{{- $post := .post -}}
+<article class="blog-card">
+  {{ partial "blog/preview" (dict "post" $post "position" .position "lazy" true) }}
+  <div class="blog-card__content">
+    <div class="blog-meta">
+      {{ with $post.Params.author }}
+      <span class="blog-author">
+        {{ if $post.Params.authorGithub }}
+        <a href="https://github.com/{{ $post.Params.authorGithub }}" target="_blank" rel="noopener">{{ . }}</a>
+        {{ else }}
+        {{ . }}
+        {{ end }}
+      </span>
+      <span class="blog-meta__sep">·</span>
+      {{ end }}
+      <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "Jan 2, 2006" }}</time>
+    </div>
+    <h3 class="blog-card__title">
+      <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
+    </h3>
+    {{ with $post.Description }}<p class="blog-card__excerpt">{{ . }}</p>{{ end }}
+    {{ with $post.Params.tags }}
+    <div class="blog-tags">
+      {{ range first 3 . }}
+      <a href="{{ "tags/" | relURL }}{{ . | urlize }}/" class="blog-tag">{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</article>

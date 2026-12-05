@@ -6,20 +6,13 @@
       {{ with .Description }}<p class="blog-description">{{ . }}</p>{{ end }}
     </header>
 
-    {{ $posts := where .Site.RegularPages "Section" "blog" }}
-    {{ $posts = $posts.ByDate.Reverse }}
+    {{ $posts := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
 
     {{/* Featured post - first/newest post */}}
-    {{ with index $posts 0 }}
+    {{ range first 1 $posts }}
     {{ $post := . }}
     <article class="blog-featured">
-      {{ with .Params.image }}
-      <div class="blog-featured__image">
-        <a href="{{ $post.RelPermalink }}">
-          <img src="{{ . }}" alt="{{ $post.Title }}">
-        </a>
-      </div>
-      {{ end }}
+      {{ partial "blog/preview" (dict "post" . "position" .Params.previewImagePosition) }}
       <div class="blog-featured__content">
         <div class="blog-meta">
           {{ with .Params.author }}
@@ -49,55 +42,18 @@
         {{ end }}
       </div>
     </article>
-    {{ end }}
-
-    {{/* Rest of posts in grid */}}
-    {{ if gt (len $posts) 1 }}
-    <div class="blog-grid">
-      {{ range after 1 $posts }}
-      {{ $post := . }}
-      <article class="blog-card">
-        {{ with .Params.image }}
-        <div class="blog-card__image">
-          <a href="{{ $post.RelPermalink }}">
-            <img src="{{ . }}" alt="{{ $post.Title }}" loading="lazy">
-          </a>
-        </div>
-        {{ end }}
-        <div class="blog-card__content">
-          <div class="blog-meta">
-            {{ with .Params.author }}
-            <span class="blog-author">
-              {{ if $post.Params.authorGithub }}
-              <a href="https://github.com/{{ $post.Params.authorGithub }}" target="_blank" rel="noopener">{{ . }}</a>
-              {{ else }}
-              {{ . }}
-              {{ end }}
-            </span>
-            <span class="blog-meta__sep">·</span>
-            {{ end }}
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-          </div>
-          <h3 class="blog-card__title">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h3>
-          {{ with .Description }}<p class="blog-card__excerpt">{{ . }}</p>{{ end }}
-          {{ with .Params.tags }}
-          <div class="blog-tags">
-            {{ range first 3 . }}
-            <a href="{{ "tags/" | relURL }}{{ . | urlize }}/" class="blog-tag">{{ . }}</a>
-            {{ end }}
-          </div>
-          {{ end }}
-        </div>
-      </article>
-      {{ end }}
+    {{ else }}
+    <div class="blog-empty">
+      <p>No posts yet. Check back soon!</p>
     </div>
     {{ end }}
 
-    {{ if eq (len $posts) 0 }}
-    <div class="blog-empty">
-      <p>No posts yet. Check back soon!</p>
+    {{/* Rest of posts in grid */}}
+    {{ with after 1 $posts }}
+    <div class="blog-grid">
+      {{ range . }}
+      {{ partial "blog/card" (dict "post" . "position" .Params.previewImagePosition) }}
+      {{ end }}
     </div>
     {{ end }}
   </div>

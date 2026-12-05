@@ -117,6 +117,35 @@ body {
     color: #fff;
 }
 
+.blog-preview,
+.blog-post .gdoc-markdown img {
+    border: 1px solid var(--dark-border, #e0e0e0);
+    border-radius: 0.75rem;
+}
+
+.blog-preview {
+    aspect-ratio: 16/9;
+    flex-shrink: 0;
+    margin: 1rem 1rem 0;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    background-color: var(--dark-bg-tertiary, #f8fafc);
+    overflow: hidden;
+}
+
+.blog-preview a {
+    display: block;
+    height: 100%;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.blog-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 /* Featured Post */
 .blog-featured {
     margin-bottom: 3rem;
@@ -126,16 +155,10 @@ body {
     overflow: hidden;
 }
 
-.blog-featured__image {
-    aspect-ratio: 21/4.5;
-    overflow: hidden;
-}
-
-.blog-featured__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+@media (width > 768px) {
+    .blog-featured .blog-preview {
+        aspect-ratio: 21/4.5;
+    }
 }
 
 .blog-featured__content {
@@ -187,21 +210,11 @@ body {
     transform: translateY(-2px);
 }
 
-.blog-card__image {
-    aspect-ratio: 16/9;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-.blog-card__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+.blog-card .blog-preview img {
     transition: transform 0.3s ease;
 }
 
-.blog-card:hover .blog-card__image img {
+.blog-card:hover .blog-preview img {
     transform: scale(1.05);
 }
 
@@ -241,6 +254,19 @@ body {
     max-width: 800px;
     margin: 0 auto;
     padding: 2rem 1.5rem;
+}
+
+.blog-post--wide {
+    max-width: 1200px;
+}
+
+.blog-post--large-text .gdoc-markdown :is(p, li):not(.blog-post__toc *) {
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.blog-post .gdoc-markdown strong {
+    font-weight: 600;
 }
 
 .blog-post__hero {
@@ -306,58 +332,13 @@ body {
     font-size: 0.9375rem;
 }
 
-.blog-post__content {
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    color: #333;
-}
-
-.blog-post__content h2 {
-    font-size: 1.5rem;
-    color: #05254c;
-    margin: 2rem 0 1rem;
-}
-
-.blog-post__content h3 {
-    font-size: 1.25rem;
-    color: #05254c;
-    margin: 1.5rem 0 0.75rem;
-}
-
-.blog-post__content p {
-    margin: 0 0 1.25rem;
-}
-
-.blog-post__content img {
-    max-width: 100%;
+.blog-post .gdoc-markdown img {
+    display: block;
     height: auto;
-    border-radius: 8px;
-    margin: 1.5rem 0;
-}
-
-.blog-post__content pre {
-    background: #f6f8fa;
-    padding: 1rem;
-    border-radius: 8px;
-    overflow-x: auto;
-}
-
-.blog-post__content blockquote {
-    border-left: 4px solid #0087ac;
-    margin: 1.5rem 0;
-    padding: 0.5rem 0 0.5rem 1.5rem;
-    color: #555;
-    font-style: italic;
-}
-
-.blog-post__content a {
-    text-decoration: underline;
-    border-bottom: 1px solid rgba(0, 0, 0, 0);
-    line-height: normal;
-}
-
-.blog-post__content a:hover {
-    text-decoration: none;
+    margin: 2rem auto;
+    padding: clamp(1rem, 3vw, 2rem);
+    /* Continue the light canvas behind diagrams with lines at the edge. */
+    background-color: #fcfcfc;
 }
 
 /* Blog Post Footer */
@@ -486,10 +467,6 @@ body {
 
 /* Blog Responsive */
 @media (max-width: 768px) {
-    .blog-featured__image {
-        aspect-ratio: 16/9;
-    }
-
     .blog-grid {
         grid-template-columns: 1fr;
     }
@@ -1606,6 +1583,13 @@ html:not(.color-toggle-light):not(.color-toggle-dark):not(.color-toggle-auto) .n
     --dark-accent: #0087ac;
     --dark-accent-hover: #00a8d6;
     --dark-link: #539bf5;
+    --chroma-tag: #8ddb8c;
+    --chroma-string: #96d0ff;
+    --chroma-number: #6cb6ff;
+    --chroma-keyword: #f47067;
+    --chroma-type: #f69d50;
+    --chroma-function: #dcbdfb;
+    --chroma-error: #ff938a;
 }
 
 /* Auto mode - respect system preference */
@@ -1621,7 +1605,55 @@ html:not(.color-toggle-light):not(.color-toggle-dark):not(.color-toggle-auto) .n
         --dark-accent: #0087ac;
         --dark-accent-hover: #00a8d6;
         --dark-link: #539bf5;
+        --chroma-tag: #8ddb8c;
+        --chroma-string: #96d0ff;
+        --chroma-number: #6cb6ff;
+        --chroma-keyword: #f47067;
+        --chroma-type: #f69d50;
+        --chroma-function: #dcbdfb;
+        --chroma-error: #ff938a;
     }
+}
+
+/* GitHub light and soft dark token colors for Geekdoc code blocks. */
+.chroma .nt {
+    color: var(--chroma-tag, #116329) !important;
+}
+
+.chroma :is(.l, .s, .s1, .s2, .sa, .sb, .sc, .dl, .sd, .se, .sh, .si, .sx, .sr, .ss) {
+    color: var(--chroma-string, #0a3069) !important;
+}
+
+.chroma :is(.m, .mi, .mf, .mb, .mh, .il, .mo, .na, .nv, .vc, .vg, .vi) {
+    color: var(--chroma-number, #0550ae) !important;
+}
+
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .o, .ow) {
+    color: var(--chroma-keyword, #cf222e) !important;
+}
+
+.chroma :is(.kt, .nc) {
+    color: var(--chroma-type, #953800) !important;
+}
+
+.chroma .nb {
+    color: var(--chroma-type, #0550ae) !important;
+}
+
+.chroma .nf {
+    color: var(--chroma-function, #8250df) !important;
+}
+
+.chroma .err {
+    color: var(--chroma-error, #cf222e) !important;
+}
+
+.chroma :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf, .ln, .lnt) {
+    color: var(--dark-text-muted, #6e7781) !important;
+}
+
+.chroma :is(.p, .w, .n, .nn, .nx, .line, .cl) {
+    color: var(--dark-text-primary, #24292f) !important;
 }
 
 /* Navbar dark mode */
@@ -1743,28 +1775,6 @@ html:not(.color-toggle-light):not(.color-toggle-dark):not(.color-toggle-auto) .n
 
 .color-toggle-dark .blog-post__details {
     color: var(--dark-text-secondary);
-}
-
-.color-toggle-dark .blog-post__content {
-    color: var(--dark-text-primary);
-}
-
-.color-toggle-dark .blog-post__content h2,
-.color-toggle-dark .blog-post__content h3 {
-    color: var(--dark-text-primary);
-}
-
-.color-toggle-dark .blog-post__content pre {
-    background: var(--dark-bg-secondary);
-}
-
-.color-toggle-dark .blog-post__content blockquote {
-    border-left-color: var(--dark-accent);
-    color: var(--dark-text-secondary);
-}
-
-.color-toggle-dark .blog-post__content a {
-    color: var(--dark-link);
 }
 
 .color-toggle-dark .blog-post__footer {
@@ -1922,28 +1932,6 @@ html:not(.color-toggle-light):not(.color-toggle-dark):not(.color-toggle-auto) .n
 
     .color-toggle-auto .blog-post__details {
         color: var(--dark-text-secondary);
-    }
-
-    .color-toggle-auto .blog-post__content {
-        color: var(--dark-text-primary);
-    }
-
-    .color-toggle-auto .blog-post__content h2,
-    .color-toggle-auto .blog-post__content h3 {
-        color: var(--dark-text-primary);
-    }
-
-    .color-toggle-auto .blog-post__content pre {
-        background: var(--dark-bg-secondary);
-    }
-
-    .color-toggle-auto .blog-post__content blockquote {
-        border-left-color: var(--dark-accent);
-        color: var(--dark-text-secondary);
-    }
-
-    .color-toggle-auto .blog-post__content a {
-        color: var(--dark-link);
     }
 
     .color-toggle-auto .blog-post__footer {
@@ -2200,98 +2188,6 @@ html.color-toggle-dark .gdoc-markdown pre code,
 html.color-toggle-dark .highlight code,
 html.color-toggle-dark pre.chroma code {
     background-color: transparent !important;
-}
-
-/* Syntax highlighting - GitHub dark theme colors */
-/* Using extra specificity to override theme defaults */
-html:root[color-theme="dark"] .chroma .nt,
-html:root[color-theme="dark"] .chroma span.nt,
-html.color-toggle-dark .highlight .chroma .nt {
-    color: #7ee787 !important; /* Tags/keys - green */
-}
-
-html:root[color-theme="dark"] .chroma .l,
-html:root[color-theme="dark"] .chroma span.l,
-html.color-toggle-dark .highlight .chroma .l {
-    color: #a5d6ff !important; /* Literals - light blue */
-}
-
-html:root[color-theme="dark"] .chroma .s,
-html:root[color-theme="dark"] .chroma .s1,
-html:root[color-theme="dark"] .chroma .s2,
-html.color-toggle-dark .highlight .chroma .s,
-html.color-toggle-dark .highlight .chroma .s1,
-html.color-toggle-dark .highlight .chroma .s2 {
-    color: #a5d6ff !important; /* Strings - light blue */
-}
-
-html:root[color-theme="dark"] .chroma .p,
-html.color-toggle-dark .highlight .chroma .p {
-    color: #adbac7 !important; /* Punctuation */
-}
-
-html:root[color-theme="dark"] .chroma .w,
-html.color-toggle-dark .highlight .chroma .w {
-    color: #adbac7 !important; /* Whitespace */
-}
-
-html:root[color-theme="dark"] .chroma .m,
-html:root[color-theme="dark"] .chroma .mi,
-html:root[color-theme="dark"] .chroma .mf,
-html.color-toggle-dark .highlight .chroma .m,
-html.color-toggle-dark .highlight .chroma .mi {
-    color: #79c0ff !important; /* Numbers - blue */
-}
-
-html:root[color-theme="dark"] .chroma .k,
-html:root[color-theme="dark"] .chroma .kc,
-html:root[color-theme="dark"] .chroma .kd,
-html:root[color-theme="dark"] .chroma .kn,
-html.color-toggle-dark .highlight .chroma .k,
-html.color-toggle-dark .highlight .chroma .kc,
-html.color-toggle-dark .highlight .chroma .kd,
-html.color-toggle-dark .highlight .chroma .kn {
-    color: #ff7b72 !important; /* Keywords - coral */
-}
-
-html:root[color-theme="dark"] .chroma .c,
-html:root[color-theme="dark"] .chroma .c1,
-html:root[color-theme="dark"] .chroma .cm,
-html.color-toggle-dark .highlight .chroma .c,
-html.color-toggle-dark .highlight .chroma .c1 {
-    color: #768390 !important; /* Comments - gray */
-}
-
-html:root[color-theme="dark"] .chroma .na,
-html.color-toggle-dark .highlight .chroma .na {
-    color: #79c0ff !important; /* Attributes - blue */
-}
-
-html:root[color-theme="dark"] .chroma .nf,
-html.color-toggle-dark .highlight .chroma .nf {
-    color: #d2a8ff !important; /* Functions - purple */
-}
-
-html:root[color-theme="dark"] .chroma .nb,
-html.color-toggle-dark .highlight .chroma .nb {
-    color: #ffa657 !important; /* Builtins - orange */
-}
-
-html:root[color-theme="dark"] .chroma .err,
-html.color-toggle-dark .highlight .chroma .err {
-    color: #ffa198 !important; /* Errors - soft red */
-}
-
-html:root[color-theme="dark"] .chroma .o,
-html.color-toggle-dark .highlight .chroma .o {
-    color: #ff7b72 !important; /* Operators */
-}
-
-html:root[color-theme="dark"] .chroma .line,
-html:root[color-theme="dark"] .chroma .cl,
-html.color-toggle-dark .highlight .chroma .line,
-html.color-toggle-dark .highlight .chroma .cl {
-    color: #adbac7 !important; /* Default text */
 }
 
 /* Tables */
@@ -2627,87 +2523,6 @@ html.color-toggle-dark .version-selector__item--active a:hover {
     html.color-toggle-auto .gdoc-markdown pre code,
     html.color-toggle-auto pre.chroma code {
         background-color: transparent !important;
-    }
-
-    /* Syntax highlighting - using high-specificity selectors */
-    html.color-toggle-auto .highlight .chroma .nt,
-    html.color-toggle-auto pre.chroma .nt,
-    html.color-toggle-auto .chroma span.nt {
-        color: #7ee787 !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .l,
-    html.color-toggle-auto pre.chroma .l,
-    html.color-toggle-auto .chroma span.l {
-        color: #a5d6ff !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .s,
-    html.color-toggle-auto .highlight .chroma .s1,
-    html.color-toggle-auto .highlight .chroma .s2,
-    html.color-toggle-auto pre.chroma .s,
-    html.color-toggle-auto pre.chroma .s1,
-    html.color-toggle-auto pre.chroma .s2,
-    html.color-toggle-auto .chroma span.s,
-    html.color-toggle-auto .chroma span.s1,
-    html.color-toggle-auto .chroma span.s2 {
-        color: #a5d6ff !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .p,
-    html.color-toggle-auto pre.chroma .p,
-    html.color-toggle-auto .chroma span.p {
-        color: #adbac7 !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .m,
-    html.color-toggle-auto .highlight .chroma .mi,
-    html.color-toggle-auto pre.chroma .m,
-    html.color-toggle-auto pre.chroma .mi,
-    html.color-toggle-auto .chroma span.m,
-    html.color-toggle-auto .chroma span.mi {
-        color: #79c0ff !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .k,
-    html.color-toggle-auto .highlight .chroma .kd,
-    html.color-toggle-auto pre.chroma .k,
-    html.color-toggle-auto pre.chroma .kd,
-    html.color-toggle-auto .chroma span.k,
-    html.color-toggle-auto .chroma span.kd {
-        color: #ff7b72 !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .c,
-    html.color-toggle-auto .highlight .chroma .c1,
-    html.color-toggle-auto pre.chroma .c,
-    html.color-toggle-auto pre.chroma .c1,
-    html.color-toggle-auto .chroma span.c,
-    html.color-toggle-auto .chroma span.c1 {
-        color: #768390 !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .na,
-    html.color-toggle-auto pre.chroma .na,
-    html.color-toggle-auto .chroma span.na {
-        color: #79c0ff !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .nf,
-    html.color-toggle-auto pre.chroma .nf,
-    html.color-toggle-auto .chroma span.nf {
-        color: #d2a8ff !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .err,
-    html.color-toggle-auto pre.chroma .err,
-    html.color-toggle-auto .chroma span.err {
-        color: #ffa198 !important;
-    }
-
-    html.color-toggle-auto .highlight .chroma .line,
-    html.color-toggle-auto .highlight .chroma .cl {
-        color: #adbac7 !important;
     }
 
     html.color-toggle-auto .gdoc-markdown table {
