@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{ partial "navbar" . }}
-  <article class="blog-post">
+  <article class="blog-post{{ if .Params.wide }} blog-post--wide{{ end }}{{ if .Params.largetext }} blog-post--large-text{{ end }}">
     <nav class="blog-breadcrumb">
       <a href="/blog/">← Back to Blog</a>
     </nav>
@@ -43,8 +43,14 @@
       {{ end }}
     </header>
 
-    <div class="blog-post__content">
-      {{ .Content }}
+    <div class="gdoc-markdown">
+      {{ if and .Params.toc .Fragments.Headings }}
+      <details class="blog-post__toc" open>
+        <summary>Table of contents</summary>
+        {{ .Fragments.ToHTML 1 1 false }}
+      </details>
+      {{ end }}
+      {{ partial "utils/content" . }}
     </div>
 
     <footer class="blog-post__footer">

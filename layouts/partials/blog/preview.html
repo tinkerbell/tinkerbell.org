@@ -1,0 +1,7 @@
+{{- with .post.Params.image -}}
+<div class="blog-preview">
+  <a href="{{ $.post.RelPermalink }}">
+    <img src="{{ . }}" alt="{{ $.post.Title }}"{{ if $.lazy }} loading="lazy"{{ end }}{{ with $.position }} style="object-position: {{ . }}"{{ end }}>
+  </a>
+</div>
+{{- end -}}

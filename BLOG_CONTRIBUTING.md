@@ -48,6 +48,8 @@ image: "/images/blog/your-image.png"
 | Field   | Description                                            |
 |---------|--------------------------------------------------------|
 | `image` | Path to a hero/thumbnail image (relative to `static/`) |
+| `previewImagePosition` | Horizontal and vertical crop alignment on `/blog/` as CSS `object-position` percentages. For example, `"50% 25%"` centers the crop horizontally and shifts it toward the top. Defaults to `"50% 50%"`. |
+| `largeText` | Set to `true` to enlarge paragraphs and list items in the post body. |
 
 ## Adding Images
 
